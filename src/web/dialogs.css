@@ -1,0 +1,85 @@
+#menu,dialog {padding:0;border:1px solid var(--border);background:var(--bg); color:var(--text);box-shadow:0 12px 42px #13253322,0 1px 4px #1325330a}
+#menu {position:fixed;min-width:182px;max-width:300px;z-index:20;padding:5px;border-radius:10px}
+#menu button {width:100%;font-size:13px;color:var(--label);padding:10px 12px;justify-content:flex-start}
+#menu .warn {color:var(--danger)}
+#menu .selected {color:var(--accent);background:var(--tint)}
+#menu .selected svg:last-child {margin-left:auto}
+#progress,#toast {position:fixed;display:flex;align-items:center;gap:12px;top:84px;left:50%;transform:translateX(-50%);padding:12px 20px;
+  font-size:14px;max-width:70%;z-index:25;background:var(--bg);box-shadow:var(--shadow);border:1px solid var(--field);border-radius:10px;overflow-wrap:anywhere}
+#toast {background:#203731;color:white;border:none}
+#progress .textButton {color:var(--accent);font-weight:600;min-height:23px}
+.spinner {display:inline-block;width:17px;height:17px;border:2px solid var(--field);border-top-color:var(--accent);border-radius:100%;animation:spin .9s linear infinite}
+@keyframes spin {to{transform:rotate(360deg)}}
+dialog {width:480px;max-height:92vh;border-radius:15px;overscroll-behavior:contain;overflow:auto}
+dialog::backdrop {background:#0d1e305c}
+dialog header,dialog footer {display:flex;align-items:center;gap:10px;padding:18px 24px}
+dialog header {justify-content:space-between;padding-right:17px}
+dialog h2 {font-size:18px}
+dialog footer {justify-content:flex-end;border-top:1px solid var(--border)}
+dialog footer button.btn {height:37px;min-width:81px}
+.dialogBody {padding:0 24px 20px;color:var(--label);overflow-wrap:anywhere;line-height:1.7}
+#noticeText {white-space:pre-line;user-select:text;max-height:60vh;overflow-y:auto;line-height:1.85}
+#editor {width:720px}
+#editor .dialogBody {display:flex;flex-direction:column;gap:12px}
+#editor label {font-size:13px;display:block;flex:1;min-width:0}
+#editor label input,#body {display:block;font-size:14px;background:var(--bg);color:var(--text);border-radius:7px; border:1px solid var(--field);width:100%;padding:8px 11px;margin-top:5px;height:40px}
+#editor #articleTitle {font-weight:600;font-size:16px}
+#editor .fields {display:flex;gap:14px;align-items:flex-end}
+#fillPublication {font-size:13px;min-width:115px}
+#editor label input:focus,#body:focus {border-color:var(--accent)}
+#editor #body {height:clamp(142px,calc(92vh - 480px),455px);margin:0;resize:vertical;font:17px/1.65 Georgia,"Microsoft YaHei UI",serif}
+.editBar {display:flex;gap:3px;align-items:center;margin-bottom:-8px}
+#editor .editBar label {flex:none;margin-right:9px}
+.editBar button {width:28px;height:27px;background:var(--wash);font:16px Georgia}
+#editCount,#editHint {font-size:12px;color:var(--muted)}
+#editHint {margin-top:-7px}
+#merge {width:550px}
+#merge p {font-size:13px;color:var(--muted)}
+.mergeTop,#mergeList>div,#mergeList label,.mergeTop label {display:flex;gap:9px;align-items:center}
+#merge label {cursor:pointer}
+.mergeTop {font-size:13px;justify-content:space-between;color:var(--muted);margin:14px 0 5px}
+#mergeList {max-height:50vh;overflow:auto}
+#mergeList>div {padding:10px 0;border-top:1px solid var(--border);gap:2px}
+#mergeList label {flex:1;font-weight:500;line-height:1.45}
+#mergeList input {flex:none}
+@media(max-height:850px) {
+  :root {--bar:66px}
+  #library nav {padding:14px}
+  .sectionTitle,.workspaceBar {min-height:52px;height:52px}
+  .section {padding:15px 0}
+  #fontSizes .setting,#alignment {margin-top:11px}
+  #switches label {min-height:32px}
+  #spacing {gap:9px}
+  .article {gap:6px;padding-block:11px}
+  #library footer {height:48px}
+}
+@media(max-width:1250px) {
+  :root {--left:242px; --right:277px}
+  .output {gap:8px}
+  .tools {padding-right:12px;gap:8px}
+  .brand {font-size:22px;padding-left:18px}
+  .topbar {padding-right:17px}
+  .tools .btn {padding:0 12px}
+  #spacing .setting {gap:10px}
+  .workspaceBar {padding:0 12px}
+  .article .title {font-size:14px}
+}
+@media(max-width:1080px) {
+  #app {grid-template-columns:var(--left) minmax(0,1fr)}
+  #app.compact {grid-template-columns:0 minmax(0,1fr)}
+  #typeset {position:fixed;top:var(--bar);bottom:0;right:0;z-index:5;box-shadow:var(--shadow);width:292px}
+  #typeset:not(.visible) {display:none}
+  #mobileStyle,#hideStyle {display:flex}
+  .brand {width:185px}
+  .output .divider {display:none}
+  #stats {display:none}
+  .tools .btn {padding:0 10px}
+  .tools button .icon {display:none}
+}
+@media(max-width:875px) {
+  .brand {width:58px;overflow:hidden;font-size:0;padding-left:11px}
+  #library {position:fixed;left:0;top:var(--bar);bottom:0;width:var(--left);box-shadow:var(--shadow);z-index:6}
+  #app {grid-template-columns:0 minmax(0,1fr)}
+  .splitBtn #export {font-size:0;gap:0;padding:0 14px}
+  .topbar {padding-right:8px}
+}

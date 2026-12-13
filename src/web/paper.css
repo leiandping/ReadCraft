@@ -1,0 +1,56 @@
+/* The same unscaled page boxes are laid out by the screen and print renderer. */
+.paper {
+  width:210mm; height:297mm; box-sizing:border-box; position:relative;
+  background:white; color:black; color-scheme:light; text-rendering:geometricPrecision;
+  font-family:var(--font); font-size:var(--body-size); line-height:var(--leading);
+  letter-spacing:var(--tracking); text-align:var(--alignment); user-select:text;
+  overflow-wrap:anywhere; font-kerning:normal; flex:none; cursor:text;
+}
+.paper .content {position:absolute; inset:var(--edge); display:flow-root}
+/* Use the existing upper margin, including at the minimum 8 mm setting. */
+.paper .journal-header {
+  position:absolute; left:8mm; top:min(5mm, calc(var(--edge) * .21));
+  height:min(7.2mm, calc(var(--edge) * .58)); max-width:calc(100% - 16mm);
+  display:flex; align-items:center; padding:0 3mm; background:#222; color:white;
+  font:600 clamp(8pt, calc(var(--edge) * .3), 9.5pt)/1.15 var(--ui);
+  text-align:left; letter-spacing:normal; white-space:nowrap; overflow-wrap:normal;
+  print-color-adjust:exact; -webkit-print-color-adjust:exact;
+}
+.paper .journal-header span {min-width:0; overflow:hidden; text-overflow:ellipsis}
+.paper .journal-header .separator {flex:none; white-space:pre; padding:0 1pt}
+.paper .journal-header span:last-child:not(:only-child) {flex-shrink:0; max-width:90mm}
+.paper :is(h1,h2,p,figure,figcaption) {padding:0; margin:0; border:0}
+.paper .content > * + * {margin-top:var(--space)}
+.paper .headline {text-align:center; margin-bottom:18pt; letter-spacing:normal}
+.paper h1 {font-size:var(--title-size); line-height:1.26; font-weight:700}
+.paper strong {font-weight:700}
+.paper .byline {font-size:11pt; line-height:1.45; margin-top:9pt; color:#000}
+.paper .byline span + span::before {content:"·"; display:inline-block; padding:0 8pt}
+.paper h2 {font-size:1.13em; line-height:1.35; font-weight:700; text-align:left}
+.paper .content > h2 + * {margin-top:min(7pt, var(--space))}
+.paper .para {text-indent:var(--indent)}
+.paper .continuation {text-indent:0}
+.paper .split {text-align-last:var(--alignment)}
+.paper .quote {font-style:italic; margin-left:1.25em; padding-left:.75em; border-left:1pt solid #999}
+.paper .item {padding-left:1.35em; position:relative}
+.paper .item:not(.continuation)::before {content:"•"; position:absolute; left:.3em}
+.paper .index {vertical-align:baseline; font-size:.77em; font-variant-numeric:tabular-nums; margin-right:.65em}
+.paper figure {text-align:center; line-height:1.3}
+.paper figure img {display:block; margin:auto; object-fit:contain; max-width:100%}
+.paper .content > figure + * {margin-top:max(12pt, var(--space))}
+.paper figcaption {font-size:10.5pt; line-height:1.38; font-style:italic; margin-top:5pt}
+.paper .credit {font-size:9.5pt; line-height:1.35; margin-top:3pt; font-style:normal}
+.paper figcaption, .paper .credit {letter-spacing:normal; text-align:center}
+.paper .folio {position:absolute; transform:translateY(50%); bottom:calc(var(--edge) * .5); width:100%;
+  line-height:1; text-align:center; font-size:11pt; letter-spacing:0; font-variant-numeric:tabular-nums}
+#measure,#print {position:fixed; top:0; left:-50000px; visibility:hidden; pointer-events:none; width:210mm}
+@page {size:A4; margin:0}
+@media print {
+  html, body { display:block!important; height:auto!important; width:auto!important; margin:0!important;
+    padding:0!important; background:white!important; overflow:visible!important; color-scheme:light }
+  body > :not(#print) { display:none!important }
+  #print { display:block; position:static; width:210mm; visibility:visible; print-color-adjust:exact;
+    -webkit-print-color-adjust:exact }
+  #print .paper {margin:0; break-inside:avoid; break-after:page; box-shadow:none; transform:none}
+  #print .paper:last-child {break-after:auto}
+}

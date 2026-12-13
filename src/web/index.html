@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ReadCraft</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="dialogs.css">
+  <link rel="stylesheet" href="paper.css">
+  <script src="Readability.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><img src="logo.svg" width="35" height="35" alt="">ReadCraft</div>
+      <div class="tools">
+        <form id="urlForm">
+          <label class="field url" data-icon="link"><input id="url" type="text" spellcheck="false" aria-label="文章网址" placeholder="粘贴英文文章链接…" autocomplete="off" maxlength="8192"><button type="button" class="square" id="clearUrl" title="清空网址" data-icon="close" hidden></button></label>
+          <button class="btn soft" id="fetch" data-icon="extract" type="submit">提取文章</button>
+        </form>
+        <button class="btn" id="paste" data-icon="paste">粘贴正文</button>
+      </div>
+      <div class="output">
+        <button class="square" id="theme" aria-label="切换主题" data-icon="moon"></button>
+        <i class="divider"></i>
+        <div class="splitBtn">
+          <button id="export" data-icon="export" title="导出当前文章 (Ctrl+P)">导出 PDF</button>
+          <button id="moreExport" data-icon="down" data-size="16" title="更多导出选项" aria-label="更多导出选项" aria-expanded="false"></button>
+        </div>
+      </div>
+    </header>
+
+    <aside id="library">
+      <nav>
+        <button id="all" data-icon="library" data-size="19">全部文章<span class="badge" id="allCount"></span></button>
+        <button id="favorites" data-icon="star" data-size="19">我的收藏<span class="badge" id="favCount"></span></button>
+      </nav>
+      <div class="historyTitle"><strong id="listTitle">历史记录</strong><button class="square" id="sort" title="排序方式" data-icon="sort"></button></div>
+      <label class="field search" data-icon="search" data-size="17"><input id="search" type="search" placeholder="搜索文章…" aria-label="搜索文章" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="list"></div>
+      <footer><span data-icon="drive" data-size="17" id="localStatus">已保存在本机</span><button class="square" id="help" title="使用帮助与关于" data-icon="help"></button></footer>
+    </aside>
+
+    <main id="workspace">
+      <div class="workspaceBar">
+        <button id="panel" data-icon="panel" class="square" title="收起或展开文章库" aria-label="收起或展开文章库"></button>
+        <i class="divider"></i><strong>阅读预览</strong>
+        <span id="stats"></span>
+        <div class="grow"></div>
+        <button id="edit" class="textButton" data-icon="pen" data-size="16">编辑正文</button>
+        <i class="divider"></i><button id="star" class="square" data-icon="star" title="收藏本文"></button>
+        <button id="more" class="square" data-icon="more" title="文章操作"></button>
+        <button class="square" id="mobileStyle" data-icon="sliders" title="排版设置"></button>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="文章 A4 页面">
+        <div id="sheets"></div>
+        <div id="empty" hidden><img src="logo.svg" width="54" alt=""><h2>开始一篇新的阅读</h2>
+          <p>在上方输入文章链接，或直接粘贴英文正文。</p><button class="btn primary" id="addFirst" data-icon="paste">粘贴正文</button></div>
+      </div>
+      <div id="zoom" hidden>
+        <button class="square" id="prevPage" title="上一页" data-icon="up"></button>
+        <label><input id="pageInput" aria-label="页码" inputmode="numeric" value="1"><span id="totalPages">/ 1</span></label>
+        <button class="square" id="nextPage" title="下一页" data-icon="down"></button>
+        <i class="divider"></i>
+        <button class="square" id="zoomOut" title="缩小" data-icon="minus"></button>
+        <button id="scale" title="恢复 100%"></button>
+        <button class="square" id="zoomIn" title="放大" data-icon="plus"></button>
+        <i class="divider"></i><button class="square" id="fit" title="适合宽度" data-icon="fit"></button>
+        <button class="square" id="whole" title="显示整页" data-icon="page"></button>
+      </div>
+    </main>
+
+    <aside id="typeset">
+      <div class="sectionTitle"><strong data-icon="sliders" data-size="19">排版设置</strong>
+        <button id="reset" class="textButton" data-icon="reset" data-size="15">重置</button>
+        <button class="square" id="hideStyle" title="收起设置" data-icon="close"></button>
+      </div>
+      <div id="styleBody">
+        <div class="section">
+          <label class="stack" for="font">正文字体</label>
+          <div class="select" data-icon="down" data-size="16"><select id="font"></select></div>
+          <div id="fontSizes"></div>
+          <div class="setting"><span>对齐方式</span><div class="segmented" id="alignment">
+            <button title="左对齐" data-value="left" data-icon="alignLeft" data-size="16">左对齐</button>
+            <button title="两端对齐" data-value="justify" data-icon="justify" data-size="16">两端</button>
+          </div></div>
+        </div>
+        <div class="section" id="spacing"></div>
+        <div class="section" id="display">
+          <h3>显示选项</h3><div id="switches"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="menu" hidden></div>
+  <div id="progress" hidden><span class="spinner"></span><span id="progressText"></span><button class="textButton" id="cancel">取消</button></div>
+  <div id="toast" role="status" hidden></div>
+  <div id="measure" aria-hidden="true"></div><div id="print" aria-hidden="true"></div>
+
+  <dialog id="editor">
+    <form id="editForm">
+      <header><h2 id="editorTitle">粘贴正文</h2><button type="button" class="square dismiss" title="关闭" data-icon="close"></button></header>
+      <div class="dialogBody">
+        <label>文章标题<input id="articleTitle" type="text" maxlength="500" placeholder="输入英文标题，留空则根据首行生成"></label>
+        <div class="fields">
+          <label>作者<input name="author" type="text" placeholder="选填" maxlength="240"></label>
+          <label>来源 / 刊名<input name="source" type="text" placeholder="如 The Economist" maxlength="150"></label>
+          <label>发布日期<input name="date" type="date"></label>
+        </div>
+        <div class="fields">
+          <label>栏目<input name="section" type="text" placeholder="如 Finance &amp; Economics" maxlength="100"></label>
+          <label>刊期 / 期号<input name="issue" type="text" placeholder="留空时页眉使用发布日期" maxlength="80"></label>
+          <button id="fillPublication" type="button" class="btn soft" title="联网读取原文章，只补全空白的刊名、栏目、刊期和发布日期" hidden>从原文补全</button>
+        </div>
+        <div class="editBar"><label for="body">文章正文</label>
+          <button type="button" data-mark="**" title="加粗"><b>B</b></button>
+          <button type="button" data-mark="*" title="斜体"><i>I</i></button>
+          <button type="button" data-mark="## " title="小标题">H2</button>
+          <span class="grow"></span><span id="editCount"></span>
+        </div>
+        <textarea id="body" maxlength="350000" placeholder="在此粘贴英文正文，每个自然段另起一行…" spellcheck="false" required></textarea>
+        <div id="editHint">换行分段。使用 ## 标记小标题、**加粗** 或 *斜体*。</div>
+      </div>
+      <footer><button type="button" class="btn dismiss">取消</button><button type="submit" class="btn primary" id="saveEdit">保存并预览</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="merge">
+    <header><h2>合并导出 PDF</h2><button class="square dismiss" title="关闭" data-icon="close"></button></header>
+    <div class="dialogBody"><p>勾选文章后可调整顺序。每篇从新页开始，页码连续。</p>
+      <div class="mergeTop"><label><input type="checkbox" id="selectAll"> 全选</label><span id="selectedCount"></span></div>
+      <div id="mergeList"></div>
+    </div>
+    <footer><button class="btn dismiss">取消</button><button class="btn primary" id="confirmMerge" data-icon="export">合并导出</button></footer>
+  </dialog>
+
+  <dialog id="notice">
+    <header><h2 id="noticeTitle"></h2><button class="square dismiss" title="关闭" data-icon="close"></button></header>
+    <div class="dialogBody" id="noticeText"></div>
+    <footer><button class="btn dismiss" id="dismissNotice">取消</button><button class="btn primary" id="accept"></button></footer>
+  </dialog>
+</body>
+</html>
